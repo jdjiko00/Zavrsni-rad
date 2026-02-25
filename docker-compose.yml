@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: josko
+      POSTGRES_PASSWORD: diko
+      POSTGRES_DB: postgres
+    restart: always
+    ports:
+      - 5432:5432
+
+  backend:
+    image: backend
+    command: flask run
+    ports:
+      - 5000:5000
+    depends_on:
+      - postgres
+
+  frontend:
+    image: frontend
+    command: npm run start:production
+    ports:
+      - 8080:8080
+    depends_on:
+      - backend
+  
